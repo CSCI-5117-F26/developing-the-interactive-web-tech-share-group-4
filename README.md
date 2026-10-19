@@ -12,11 +12,11 @@ For this techshare presentation and also for our project we used S3-compatible S
 ## ENV FILE
 
 Before running your flask application , make sure you have these secrets stored in the env file
-R2_ACCOUNT_ID
-R2_API_TOKEN
-R2_ACCESS_KEY_ID
-R2_SECRET_ACCESS_KEY
-R2_BUCKET_NAME
+* R2_ACCOUNT_ID
+* R2_API_TOKEN
+*R2_ACCESS_KEY_ID
+* R2_SECRET_ACCESS_KEY
+* R2_BUCKET_NAME
 
 Where to find these keys?
 It is mentioned in the tutorial linked above
