@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video</title>
+</head>
+<body>
+    <h1>Upload a Video</h1>
+
+    <form action="/upload-video" method="POST" enctype="multipart/form-data">
+        <label for="video_file">Select a video:</label>
+        <input
+            type="file"
+            id="video_file"
+            name="video_file"
+            accept="video/*"
+            required
+        >
+
+        <button type="submit">Upload Video</button>
+    </form>
+</body>
+</html>
