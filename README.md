@@ -7,7 +7,7 @@ Note:
 There are 4 methods to access your R2 bucket in this tutorial , we only tried 2 methods and it worked well for us , feel free to use the other methods as well.
 For this techshare presentation and also for our project we used S3-compatible SDKs and the dashboard UI provided by cloudlfare
 
-# IMPORTANT : Make sure u turn of the public access url for the bucket if you dont want your videos be pubclicly available to the internet (in most of the cases it shouldnt.)
+### IMPORTANT : Make sure u turn of the public access url for the bucket if you dont want your videos be pubclicly available to the internet (in most of the cases it shouldnt.)
 
 ## ENV FILE
 
