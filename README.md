@@ -1,5 +1,5 @@
 # TechShare - Group 4
-Hello Everyone , this is group 4 - Brain Underflow's techshare presentaion github repo. You can access the all the resources here. 
+Hello Everyone , this is group 4 - Brain Underflow's techshare presentation github repo. You can access the all the resources here. 
 Cloudflare R2 tutorial guide:
 [https://www.figma.com/proto/DmoCsC4ivJcOD5mZ6wliVI/web-s-all-interactived-out?node-id=152-117&t=AeoWomN0Q91kJXrr-0&scaling=contain&content-scaling=fixed&page-id=78%3A388&starting-point-node-id=152%3A117]
 
