@@ -47,6 +47,33 @@ def play_video():
 
     return redirect(video_url, code=303)
 
+@app.route("/delete-video", methods=["GET", "POST"])
+def delete_video():
+    if request.method == "GET":
+        return render_template("delete_video.html")
+
+    video_key = request.form.get("video_key", "").strip()
+
+    if not video_key:
+        return jsonify(error="Please enter a video key."), 400
+
+    if not video_key.startswith("videos/"):
+        return jsonify(error="Video key must start with videos/."), 400
+
+    try:
+        r2.delete_object(
+            Bucket=os.environ["R2_BUCKET_NAME"],
+            Key=video_key
+        )
+    except (BotoCoreError, ClientError):
+        current_app.logger.exception("Video deletion from R2 failed")
+        return jsonify(error="Could not delete the video."), 502
+
+    return jsonify(
+        message="Delete request completed.",
+        video_key=video_key
+    )
+
 def mediaURL(key, expires=3600):
     #Turn an R2 file key into a temporary link (valid 1 hour).
     if not key:
