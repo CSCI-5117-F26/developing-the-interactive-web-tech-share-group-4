@@ -57,8 +57,8 @@ def delete_video():
     if not video_key:
         return jsonify(error="Please enter a video key."), 400
 
-    if not video_key.startswith("videos/"):
-        return jsonify(error="Video key must start with videos/."), 400
+    if not video_key.startswith("techshare/"):
+        return jsonify(error="Video key must start with techshare/."), 400
 
     try:
         r2.delete_object(
@@ -93,7 +93,7 @@ def upload_video_to_cloud(video):
         raise ValueError("Please select a file with a valid filename.")
 
     # Unique key prevents files with the same name overwriting each other.
-    video_key = f"videos/{uuid4()}-{filename}"
+    video_key = f"techshare/{uuid4()}-{filename}"
 
     r2.upload_fileobj(
         Fileobj=video.stream,
