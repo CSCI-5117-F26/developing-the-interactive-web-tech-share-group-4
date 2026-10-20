@@ -9,10 +9,12 @@ app = Flask(__name__)
 
 @app.route('/')
 def index():
-    return render_template("index.html")
+    return render_template("home.html")
 
-@app.route("/upload-video", methods=["POST"])
+@app.route("/upload-video", methods=["GET","POST"])
 def upload_video():
+    if request.method == "GET":
+        return render_template("index.html")
     video = request.files.get("video_file")
 
     if video is None or not video.filename:
@@ -33,6 +35,8 @@ def play_video():
     if request.method == "GET":
         return render_template("play_video.html")
 
+@app.route("/generate-video-url", methods=["GET", "POST"])
+def generate_video_url():
     video_key = request.form.get("video_key", "").strip()
 
     if not video_key:

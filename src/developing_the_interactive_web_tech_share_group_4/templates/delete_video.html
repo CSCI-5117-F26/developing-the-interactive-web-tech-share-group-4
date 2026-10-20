@@ -1,18 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Video</title>
-</head>
-<body>
-    <h1>Delete a Video</h1>
+{% extends "base.html" %}
 
-    <form action="/delete-video" method="POST">
-        <label for="video_key">Video key:</label>
+{% block title %}Delete Video - Tech Share{% endblock %}
+
+{% block content %}
+    <h1>Delete Video</h1>
+
+    <form action="{{ url_for('delete_video') }}" method="POST">
+        <label for="video-key">Video key</label>
+
         <input
             type="text"
-            id="video_key"
+            id="video-key"
             name="video_key"
             placeholder="videos/example.mp4"
             required
@@ -20,5 +18,8 @@
 
         <button type="submit">Delete Video</button>
     </form>
-</body>
-</html>
+
+    {% if message %}
+        <p role="status">{{ message }}</p>
+    {% endif %}
+{% endblock %}

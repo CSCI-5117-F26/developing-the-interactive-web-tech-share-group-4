@@ -1,24 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Video</title>
-</head>
-<body>
-    <h1>Upload a Video</h1>
+{% extends "base.html" %}
 
-    <form action="/upload-video" method="POST" enctype="multipart/form-data">
-        <label for="video_file">Select a video:</label>
+{% block title %}Upload Video - Tech Share{% endblock %}
+
+{% block content %}
+    <h1>Upload Video</h1>
+
+    <form id="upload-form">
+        <label for="video-file">Choose a video</label>
         <input
             type="file"
-            id="video_file"
+            id="video-file"
             name="video_file"
             accept="video/*"
             required
         >
 
-        <button type="submit">Upload Video</button>
+        <button type="submit">Upload</button>
     </form>
-</body>
-</html>
+
+    <p id="message" role="status"></p>
+
+    <script>
+        const form = document.getElementById("upload-form");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            message.textContent = "Uploading...";
+
+            try {
+                const response = await fetch("/upload-video", {
+                    method: "POST",
+                    body: new FormData(form)
+                });
+
+                const data = await response.json();
+
+                message.textContent = response.ok
+                    ? `Video uploaded! Key: ${data.video_key}`
+                    : data.error || "Upload failed.";
+            } catch (error) {
+                message.textContent = "Could not upload the video.";
+            }
+        });
+    </script>
+{% endblock %}
